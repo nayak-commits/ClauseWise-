@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClauseWise - AI Legal Document Analyzer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>ClauseWise</h2>
+                <span class="logo-tagline">AI Legal Assistant</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="nav-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>Understand Legal Documents, Instantly</h1>
+                <p class="hero-subtitle">ClauseWise uses IBM Watson and Granite AI to translate complex legal jargon, identify hidden risks, and help you navigate contracts with confidence. No law degree required.</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary" onclick="openAnalyzer()">Try Free Analysis</button>
+                    <button class="btn-secondary" onclick="scrollToFeatures()">Learn More</button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="document-preview">
+                    <div class="document-header">
+                        <div class="doc-title">Contract Analysis</div>
+                        <div class="status-indicator">✓ Analysis Complete</div>
+                    </div>
+                    <div class="clause-item risk-high">
+                        <span class="clause-label">Clause 3.2</span>
+                        <span class="risk-badge high">High Risk</span>
+                    </div>
+                    <div class="clause-item risk-medium">
+                        <span class="clause-label">Clause 5.1</span>
+                        <span class="risk-badge medium">Medium Risk</span>
+                    </div>
+                    <div class="clause-item risk-low">
+                        <span class="clause-label">Clause 7.3</span>
+                        <span class="risk-badge low">Low Risk</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2>Why Choose ClauseWise?</h2>
+            <p class="section-subtitle">Everything you need to handle legal documents with confidence</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <h3>Plain English Translation</h3>
+                    <p>Instantly convert dense legal contracts into simple, easy-to-understand language using IBM Watson's advanced NLP capabilities.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">⚠️</div>
+                    <h3>Risk Identification</h3>
+                    <p>Our AI scans for ambiguous clauses, hidden fees, and potential liabilities, giving you a clear risk profile for every document.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Instant Analysis</h3>
+                    <p>Get comprehensive contract analysis in seconds, not hours. Upload your document and receive detailed insights immediately.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Compliance Checking</h3>
+                    <p>Automatically verify contract compliance with industry standards and regulatory requirements using our extensive legal database.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Smart Recommendations</h3>
+                    <p>Receive actionable recommendations based on legal precedents and best practices from our RAG-powered knowledge base.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Enterprise Security</h3>
+                    <p>Bank-level encryption and IBM Cloud security ensure your sensitive legal documents remain completely confidential.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Document Analyzer Interface -->
+    <section id="analyzer" class="analyzer-section">
+        <div class="container">
+            <h2>Try ClauseWise Now</h2>
+            <div class="analyzer-container">
+                <div class="upload-area">
+                    <div class="upload-box" id="uploadBox">
+                        <div class="upload-icon">📄</div>
+                        <h3>Upload Your Legal Document</h3>
+                        <p>Support for PDF, DOCX, and TXT files up to 10MB</p>
+                        <input type="file" id="fileInput" accept=".pdf,.docx,.txt" hidden>
+                        <button class="btn-upload" onclick="document.getElementById('fileInput').click()">
+                            Choose File
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="analysis-results" id="analysisResults" style="display: none;">
+                    <div class="results-header">
+                        <h3>Analysis Results</h3>
+                        <div class="document-info">
+                            <span id="fileName">contract.pdf</span>
+                            <span id="analysisTime">Analyzed in 2.3 seconds</span>
+                        </div>
+                    </div>
+                    
+                    <div class="risk-summary">
+                        <div class="risk-meter">
+                            <div class="risk-score">
+                                <span class="score-number">7.2</span>
+                                <span class="score-label">Risk Score</span>
+                            </div>
+                            <div class="risk-breakdown">
+                                <div class="risk-item">
+                                    <span class="risk-type high">High Risk: 2</span>
+                                </div>
+                                <div class="risk-item">
+                                    <span class="risk-type medium">Medium Risk: 5</span>
+                                </div>
+                                <div class="risk-item">
+                                    <span class="risk-type low">Low Risk: 8</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="clauses-analysis">
+                        <h4>Key Clauses Analysis</h4>
+                        <div class="clause-results">
+                            <div class="clause-result">
+                                <div class="clause-header">
+                                    <span class="clause-title">Termination Clause (Section 8.2)</span>
+                                    <span class="risk-badge high">High Risk</span>
+                                </div>
+                                <p class="clause-explanation">This clause allows immediate termination without notice. Consider negotiating for a 30-day notice period to protect your interests.</p>
+                                <div class="clause-recommendation">
+                                    <strong>Recommendation:</strong> Request modification to include reasonable notice period
+                                </div>
+                            </div>
+                            
+                            <div class="clause-result">
+                                <div class="clause-header">
+                                    <span class="clause-title">Liability Limitation (Section 12.1)</span>
+                                    <span class="risk-badge medium">Medium Risk</span>
+                                </div>
+                                <p class="clause-explanation">Liability is capped at contract value. This is standard but may not cover all potential damages in case of breach.</p>
+                                <div class="clause-recommendation">
+                                    <strong>Recommendation:</strong> Consider if liability cap is sufficient for your risk tolerance
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="container">
+            <h2>How ClauseWise Works</h2>
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Upload Document</h3>
+                        <p>Simply upload your legal document in PDF, DOCX, or TXT format. Our system securely processes files up to 10MB.</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>AI Analysis</h3>
+                        <p>IBM Watson and Granite AI analyze each clause, identifying key terms, obligations, risks, and potential issues using advanced NLP.</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Get Insights</h3>
+                        <p>Receive a comprehensive report with plain English explanations, risk assessments, and actionable recommendations.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Section -->
+    <section class="technology">
+        <div class="container">
+            <h2>Powered by Cutting-Edge AI</h2>
+            <div class="tech-grid">
+                <div class="tech-item">
+                    <div class="tech-logo">🤖</div>
+                    <h3>IBM Watson</h3>
+                    <p>Advanced natural language processing for understanding legal context and terminology</p>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-logo">💎</div>
+                    <h3>Granite LLM</h3>
+                    <p>Enterprise-grade language model optimized for complex legal document analysis</p>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-logo">🔗</div>
+                    <h3>RAG System</h3>
+                    <p>Retrieval-Augmented Generation with legal precedents and case law database</p>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-logo">☁️</div>
+                    <h3>IBM Cloud</h3>
+                    <p>Secure, scalable cloud infrastructure with enterprise-grade security</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="pricing">
+        <div class="container">
+            <h2>Choose Your Plan</h2>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Starter</h3>
+                    <div class="price">$29<span>/month</span></div>
+                    <ul class="features-list">
+                        <li>10 document analyses per month</li>
+                        <li>Basic risk identification</li>
+                        <li>Plain English translation</li>
+                        <li>Email support</li>
+                    </ul>
+                    <button class="btn-pricing">Get Started</button>
+                </div>
+                
+                <div class="pricing-card featured">
+                    <div class="popular-badge">Most Popular</div>
+                    <h3>Professional</h3>
+                    <div class="price">$99<span>/month</span></div>
+                    <ul class="features-list">
+                        <li>100 document analyses per month</li>
+                        <li>Advanced risk assessment</li>
+                        <li>Clause-by-clause breakdown</li>
+                        <li>Compliance checking</li>
+                        <li>Priority support</li>
+                        <li>API access</li>
+                    </ul>
+                    <button class="btn-pricing">Start Free Trial</button>
+                </div>
+                
+                <div class="pricing-card">
+                    <h3>Enterprise</h3>
+                    <div class="price">Custom</div>
+                    <ul class="features-list">
+                        <li>Unlimited analyses</li>
+                        <li>Custom AI training</li>
+                        <li>White-label solution</li>
+                        <li>Dedicated support</li>
+                        <li>On-premise deployment</li>
+                        <li>SLA guarantee</li>
+                    </ul>
+                    <button class="btn-pricing">Contact Sales</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ClauseWise</h3>
+                    <p>Making legal documents accessible to everyone through the power of AI.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#api">API</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#blog">Blog</a></li>
+                        <li><a href="#careers">Careers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#help">Help Center</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#privacy">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 ClauseWise. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
